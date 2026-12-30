@@ -1,0 +1,139 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Memastikan padding tidak merusak lebar elemen */
+}
+
+/* NAVBAR */
+.container-navbar {
+    background-color: #333;
+    width: 100%;
+    min-height: 10vh;
+}
+
+.ul-navbar {
+    display: flex;
+    min-height: 10vh;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* Mencegah item meluap jika layar sempit */
+}
+
+.li-navbar {
+    list-style-type: none;
+    padding: 10px 15px;
+    margin: 5px;
+    font-size: 1.2rem; /* Menggunakan rem agar teks responsif */
+    transition: background-color 0.2s ease-in-out;
+}
+
+.li-navbar:hover {
+    background-color: tomato;
+    border-radius: 8px;
+} 
+
+.a-navbar {
+    color: white;
+    text-decoration: none;
+}
+
+/* CONTENT */
+.container-content {
+    background-color: #f7f7f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+.a-content {
+    background-color: white;
+    color: black;
+    text-decoration: none;
+    font-size: 1.2rem;
+    width: 100%;
+    max-width: 480px; /* Fleksibel hingga maksimal 480px */
+    aspect-ratio: 1 / 1; /* Menjaga rasio persegi secara proporsional */
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 40px;
+    padding: 20px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.img-content {
+    width: 65%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* FOOTER */
+.container-footer {
+    min-height: 10vh;
+    background-color: crimson;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.h1-footer {
+    font-size: 1.5rem;
+    color: white;
+}
+
+/* MEDIA QUERIES (Untuk Perangkat Mobile/HP) */
+@media screen and (max-width: 768px) {
+    .ul-navbar {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        padding: 10px 0;
+    }
+
+    .li-navbar {
+        font-size: 1rem;
+        padding: 8px 12px;
+    }
+
+    .a-content {
+        max-width: 90%; /* Mengikuti lebar layar HP */
+        border-radius: 20px;
+    }
+
+    .h1-footer {
+        font-size: 1.2rem;
+    }
+}
+
+/* EFEK ANIMASI PERPINDAHAN HALAMAN */
+
+/* Class bawaan saat halaman baru dimuat (Fade In) */
+body {
+    opacity: 1;
+    transition: opacity 0.4s ease-in-out;
+}
+
+/* Class saat halaman bersiap untuk keluar (Fade Out) */
+body.page-fade-out {
+    opacity: 0;
+}
+
+/* Opsional: Keyframes jika ingin efek bergeser halus dari bawah */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container-content {
+    animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

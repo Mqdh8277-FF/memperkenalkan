@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARKETPLACE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+
+<body>
+<div>
+    <!-- napbar -->
+<nav class="navbar bg-dark navbar-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand">SELAMAT DATANG DI TOKO SAYA!</a>
+    <form class="d-flex" id="search-form" role="search">
+      <input class="form-control me-2" id="search-input" type="search" placeholder="Search" aria-label="Search"/>
+      <button class="btn btn-outline-success" type="submit">Search</button>
+    </form>
+  </div>
+</nav>
+<!-- napbar engges-->
+
+<!-- produk -->
+ <div class="container mt-5">
+<div class="row">
+<div class="card col-sm-6">
+  <div class="card-header">
+    HANDPHONE
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">REALME 5I</h5>
+    <img src="realme 5i.jpeg" class="img-thumbnail" alt="...">
+    <p class="card-text">REALME 5I FULLSET RAM 4GB/INTERNAL 64GB, FULLSET, 90% NOMINUS.</p>
+    <a href="https://www.facebook.com/marketplace/profile/100082942561853/?ref=permalink&tab=listings&mibextid=dXMIcH" class="btn btn-primary">Rp 700.000</a>
+  </div>
+</div>
+
+<div class="card col-sm-6">
+  <div class="card-header">
+    HANDPHONE
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">VIVO Y51</h5>
+    <img src="VIVO Y51.jpeg" class="img-thumbnail" alt="...">
+    <p class="card-text">VIVO Y51 FULLSET RAM 8GB/INTERNAL 128GB, FULLSET, 90% NOMINUS.</p>
+    <a href="https://www.facebook.com/marketplace/profile/100082942561853/?ref=permalink&tab=listings&mibextid=dXMIcH" class="btn btn-primary">Rp 1.200.000</a>
+  </div>
+</div>
+
+<div class="card col-sm-6">
+  <div class="card-header">
+    HANDPHONE
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">IPHONE 11</h5>
+    <img src="iphone 11.jpeg" class="img-thumbnail" alt="...">
+    <p class="card-text">IPHONE 11 FULLSET RAM 4GB/INTERNAL 64GB, FULLSET, 90% NOMINUS.</p>
+    <a href="https://www.facebook.com/marketplace/profile/100082942561853/?ref=permalink&tab=listings&mibextid=dXMIcH" class="btn btn-primary">Rp 2.800.000</a>
+  </div>
+</div>
+
+<div class="card col-sm-6">
+  <div class="card-header">
+    HANDPHONE
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">IPHONE 11</h5>
+    <img src="iphone 11.jpeg" class="img-thumbnail" alt="...">
+    <p class="card-text">IPHONE 11 FULLSET RAM 4GB/INTERNAL 64GB, FULLSET, 90% NOMINUS.</p>
+    <a href="https://www.facebook.com/marketplace/profile/100082942561853/?ref=permalink&tab=listings&mibextid=dXMIcH" class="btn btn-primary">Rp 2.800.000</a>
+  </div>
+</div>
+
+<div class="container mt-5">
+<div class="row">
+<div class="card col-sm-6">
+  <div class="card-header">
+    HANDPHONE
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">REALME 5I</h5>
+    <img src="realme 5i.jpeg" class="img-thumbnail" alt="...">
+    <p class="card-text">REALME 5I FULLSET RAM 4GB/INTERNAL 64GB, FULLSET, 90% NOMINUS.</p>
+    <a href="https://www.facebook.com/marketplace/profile/100082942561853/?ref=permalink&tab=listings&mibextid=dXMIcH" class="btn btn-primary">Rp 700.000</a>
+  </div>
+</div>
+
+<div class="card col-sm-6">
+  <div class="card-header">
+    HANDPHONE
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">VIVO Y51</h5>
+    <img src="VIVO Y51.jpeg" class="img-thumbnail" alt="...">
+    <p class="card-text">VIVO Y51 FULLSET RAM 8GB/INTERNAL 128GB, FULLSET, 90% NOMINUS.</p>
+    <a href="https://www.facebook.com/marketplace/profile/100082942561853/?ref=permalink&tab=listings&mibextid=dXMIcH" class="btn btn-primary">Rp 1.200.000</a>
+  </div>
+</div>
+
+</div>
+ </div>
+
+<!-- ges -->
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+    <script>
+      const searchForm = document.getElementById("search-form");
+      const searchInput = document.getElementById("search-input");
+      const productCards = document.querySelectorAll(".card");
+
+      function filterProducts() {
+        const keyword = searchInput.value.toLowerCase().trim();
+
+        productCards.forEach((card) => {
+          const productText = card.textContent.toLowerCase();
+          card.style.display = productText.includes(keyword) ? "" : "none";
+        });
+      }
+
+      searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        filterProducts();
+      });
+
+      searchInput.addEventListener("input", filterProducts);
+    </script>
+</body>
+
+</html>

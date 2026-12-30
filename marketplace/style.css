@@ -1,0 +1,66 @@
+  .tanpa-bootstrap {
+        border: none;
+        padding: 20px;
+        font-weight: 800;
+        font-size: 3em;
+        background-color: tomato;
+        color: #333; 
+        cursor: pointer;
+
+    }
+    .tanpa-bootstrap:hover {
+        background-color: aqua;
+        color: black;
+        transform: rotateY(2);
+        transition: all .5s;
+    }
+
+body {
+    opacity: 0;
+    animation: pageFadeIn 0.6s ease-out forwards;
+}
+
+.navbar,
+.card {
+    opacity: 0;
+    animation: contentFadeIn 0.7s ease-out forwards;
+}
+
+.card:nth-child(2n) {
+    animation-delay: 0.08s;
+}
+
+.card:nth-child(2n + 1) {
+    animation-delay: 0.16s;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes contentFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .navbar,
+    .card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+    
